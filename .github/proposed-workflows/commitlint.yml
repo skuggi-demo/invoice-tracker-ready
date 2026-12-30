@@ -18,4 +18,7 @@ jobs:
         with:
           node-version: "24"
       - run: npm install --no-save @commitlint/cli @commitlint/config-conventional
-      - run: npx --no-install commitlint --from "origin/${{ github.base_ref }}" --to HEAD
+      - run: >-
+          npx --no-install commitlint
+          --from "${{ github.event.pull_request.base.sha }}"
+          --to "${{ github.event.pull_request.head.sha }}"

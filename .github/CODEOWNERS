@@ -7,3 +7,5 @@
 /data/      @herbertia
 /.github/   @herbertia
 /.claude/   @skuggi-demo-team
+/.githooks/ @skuggi-demo-team
+/scripts/   @skuggi-demo-team

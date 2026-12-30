@@ -8,9 +8,7 @@ pull request stays a human decision. Any other input exits 0 so the
 guard never bricks ordinary shell use.
 
 Registered in .claude/settings.json under hooks.PreToolUse (Bash matcher)
-as ``"$CLAUDE_PROJECT_DIR"/scripts/block_pr_merge.py``. It lives outside
-.claude/hooks/ because the harness of this workspace refuses agent writes
-there; the file is still a file of this repository, as the mission asks.
+as ``"$CLAUDE_PROJECT_DIR"/scripts/block_pr_merge.py``.
 """
 
 import json
@@ -24,6 +22,7 @@ GH_VALUE_OPTIONS = {"-R", "--repo", "--hostname"}
 
 def split_commands(line: str) -> list[list[str]]:
     """The words of each command of a shell line, quotes removed."""
+    line = line.replace("\\\n", "")  # a line continued with a backslash
     lexer = shlex.shlex(line, posix=True, punctuation_chars=SEPARATORS)
     lexer.whitespace = " \t\r"
     lexer.whitespace_split = True
