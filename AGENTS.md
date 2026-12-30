@@ -35,8 +35,8 @@ Tests live in `tests/` and mirror the module layout; pytest config (testpaths, p
 
 ## Conventions and gotchas
 
-- Amounts are floats in dollars. `invoice_total()` truncates the sum to cents via `int(total * 100) / 100` — do not reintroduce floating-point drift.
-- Status logic is split: `is_overdue()` only compares dates and ignores `paid`; `cli.list_invoices()` decides the final label (`overdue` wins over `paid`/`open`).
+- Amounts are floats in dollars. `invoice_total()` sums the lines, and `format_amount()` shows two decimals.
+- Status logic is split: `is_overdue()` compares the due date with today, and `cli.list_invoices()` chooses the label to show.
 - In the JSON data, `paid` is optional and defaults to `false`; `items` fields map directly onto `LineItem` (`description`, `quantity`, `unit_price`).
 - All dates are ISO 8601 strings in JSON and rendered unconverted in output.
 - Pure functions are kept out of the CLI: compute in `totals.py`/`formatting.py`, print only in `cli.py`.
