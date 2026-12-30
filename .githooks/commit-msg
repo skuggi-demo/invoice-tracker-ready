@@ -1,0 +1,29 @@
+#!/bin/sh
+# commit-msg hook: lint the commit message with commitlint.
+# Turn the hook on once per clone:
+#   git config core.hooksPath .githooks
+# When commitlint is absent the hook warns and lets the commit through,
+# so Python-only contributors are never blocked.
+
+message_file=$1
+
+if [ -x node_modules/.bin/commitlint ]; then
+  exec node_modules/.bin/commitlint --edit "$message_file"
+fi
+
+if command -v npx >/dev/null 2>&1; then
+  npx --no-install commitlint --edit "$message_file"
+  status=$?
+  if [ "$status" -eq 0 ]; then
+    exit 0
+  fi
+  # Tell a missing commitlint from a lint failure: when the tool runs at
+  # all, its --version probe succeeds and the failure is a real one.
+  if npx --no-install commitlint --version >/dev/null 2>&1; then
+    exit "$status"
+  fi
+fi
+
+echo "warning: commitlint not found, commit message not linted." >&2
+echo "install it with: npm install --save-dev @commitlint/cli @commitlint/config-conventional" >&2
+exit 0

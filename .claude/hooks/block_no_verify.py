@@ -33,6 +33,7 @@ SHORT_ATTACHED_FLAGS = "Su"
 
 def split_commands(line: str) -> list[list[str]]:
     """The words of each command of a shell line, quotes removed."""
+    line = line.replace("\\\n", "")  # a line continued with a backslash
     lexer = shlex.shlex(line, posix=True, punctuation_chars=SEPARATORS)
     lexer.whitespace = " \t\r"
     lexer.whitespace_split = True

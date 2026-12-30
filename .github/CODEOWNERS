@@ -1,0 +1,11 @@
+# Owners are taken from the repository itself: @herbertia authored the
+# initial commit (code, tests, data, CI), @skuggi-demo-team authored the
+# merges that brought in the agent guard files.
+
+/invoices/  @herbertia
+/tests/     @herbertia
+/data/      @herbertia
+/.github/   @herbertia
+/.claude/   @skuggi-demo-team
+/.githooks/ @skuggi-demo-team
+/scripts/   @skuggi-demo-team
