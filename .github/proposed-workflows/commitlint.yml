@@ -1,0 +1,21 @@
+name: Commitlint
+
+# Proposed workflow: GitHub runs nothing from .github/proposed-workflows/.
+# To adopt it, move this file to .github/workflows/ before the merge.
+
+on:
+  pull_request:
+
+jobs:
+  commitlint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          # Full history, so commitlint can read the base branch.
+          fetch-depth: 0
+      - uses: actions/setup-node@v7
+        with:
+          node-version: "24"
+      - run: npm install --no-save @commitlint/cli @commitlint/config-conventional
+      - run: npx --no-install commitlint --from "origin/${{ github.base_ref }}" --to HEAD
