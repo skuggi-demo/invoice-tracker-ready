@@ -1,0 +1,26 @@
+name: Secret scan
+
+# Proposed workflow: GitHub runs nothing from .github/proposed-workflows/.
+# To adopt it, move this file to .github/workflows/ before the merge.
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  gitleaks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          # Full history, so gitleaks scans every commit ever pushed.
+          fetch-depth: 0
+      - name: Scan full history for leaked secrets
+        run: >-
+          docker run --rm -v "$PWD:/repo"
+          ghcr.io/gitleaks/gitleaks:v8.30.1
+          git --redact --verbose /repo
