@@ -6,7 +6,10 @@
       "Bash(git commit -n)",
       "Bash(git commit -n:*)",
       "Bash(gh pr merge)",
-      "Bash(gh pr merge:*)"
+      "Bash(gh pr merge:*)",
+      "Read(./.env)",
+      "Read(./.env.*)",
+      "Read(./secrets/**)"
     ]
   },
   "hooks": {
